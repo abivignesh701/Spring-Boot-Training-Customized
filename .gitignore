@@ -1,0 +1,30 @@
+# Maven / Build output
+target/
+build/
+out/
+
+# Maven wrapper jar
+.mvn/wrapper/maven-wrapper.jar
+
+# Environment & Secrets
+.env
+.env.*
+*.pem
+*.key
+
+# IDE & OS files
+.idea/
+*.iml
+*.iws
+*.ipr
+.vscode/
+.settings/
+.classpath
+.project
+.DS_Store
+Thumbs.db
+
+# Logs & local databases
+*.log
+*.db
+*.sqlite

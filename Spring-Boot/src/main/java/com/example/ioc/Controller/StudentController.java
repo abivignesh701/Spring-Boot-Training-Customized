@@ -2,38 +2,47 @@ package com.example.ioc.Controller;
 
 import com.example.ioc.Model.Student;
 import com.example.ioc.Service.StudentService;
-import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/**
+ * REST controller for managing in-memory student records.
+ */
 @RestController
 public class StudentController {
-    @Autowired
-    StudentService s;
+
+    private final StudentService studentService;
+
+    public StudentController(StudentService studentService) {
+        this.studentService = studentService;
+    }
+
     @GetMapping("students")
-    public List<Student> getAllStudent(){
-        return s.getAllStudents();
+    public ResponseEntity<List<Student>> getAllStudent() {
+        return ResponseEntity.ok(studentService.getAllStudents());
     }
 
     @GetMapping("students/{rno}")
-    public Student getStudentByRollNO(@PathVariable("rno") int rollno){
-        return s.getStudentByRollNo(rollno);
+    public ResponseEntity<Student> getStudentByRollNO(@PathVariable("rno") int rollno) {
+        return ResponseEntity.ok(studentService.getStudentByRollNo(rollno));
     }
 
     @PostMapping("students")
-    public String addStudent(@RequestBody Student std){
-        s.addStudent(std);
-        return "added";
+    public ResponseEntity<String> addStudent(@RequestBody Student student) {
+        studentService.addStudent(student);
+        return ResponseEntity.status(HttpStatus.CREATED).body("added");
     }
 
     @PutMapping("students")
-    public String UpdateStudent(@RequestBody Student std){
-        return s.updateStudent(std);
+    public ResponseEntity<String> updateStudent(@RequestBody Student student) {
+        return ResponseEntity.ok(studentService.updateStudent(student));
     }
 
     @DeleteMapping("students/{rno}")
-    public String deleteById(@PathVariable("rno") int rollno){
-        return s.deleteStudentByRollNo(rollno);
+    public ResponseEntity<String> deleteById(@PathVariable("rno") int rollno) {
+        return ResponseEntity.ok(studentService.deleteStudentByRollNo(rollno));
     }
 }
